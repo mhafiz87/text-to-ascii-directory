@@ -16,6 +16,7 @@ and :func:`scan_text`.
 from __future__ import annotations
 
 import fnmatch
+import os
 import re
 from collections.abc import Iterable
 from pathlib import Path
@@ -281,21 +282,23 @@ def scan_text(directory: str | Path) -> str:
     root_name = root.name
     lines: list[str] = []
 
-    def walk(folder: Path, prefix: str) -> None:
+    def walk(folder: str, prefix: str) -> None:
         """Recursively append relative path lines for ``folder``'s entries.
 
         Args:
-            folder: Directory currently being walked.
+            folder: Directory currently being walked (path string, as handed
+                by :func:`os.scandir` for nested levels).
             prefix: Relative path (with trailing ``/``) of ``folder`` from
                 the scan root, excluding the root name itself.
         """
-        for entry in sorted(folder.iterdir(), key=lambda e: e.name):
-            rel = f"{prefix}{entry.name}"
-            if entry.is_dir(follow_symlinks=False):
-                lines.append(f"{root_name}/{rel}/")
-                walk(entry, f"{rel}/")
-            elif entry.is_file():
-                lines.append(f"{root_name}/{rel}")
+        with os.scandir(folder) as entries:
+            for entry in sorted(entries, key=lambda e: e.name):
+                rel = f"{prefix}{entry.name}"
+                if entry.is_dir(follow_symlinks=False):
+                    lines.append(f"{root_name}/{rel}/")
+                    walk(entry.path, f"{rel}/")
+                elif entry.is_file():
+                    lines.append(f"{root_name}/{rel}")
 
-    walk(root, "")
+    walk(str(root), "")
     return "\n".join(lines)
