@@ -10,11 +10,11 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
-from .core import DEFAULT_SEPARATORS, ascii_tree, scan_text
 from . import __version__
+from .core import DEFAULT_SEPARATORS, ascii_tree, scan_text
 
 
 def build_parser() -> argparse.ArgumentParser:

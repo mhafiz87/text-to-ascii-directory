@@ -21,7 +21,7 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-__all__ = ["parse", "render", "ascii_tree", "scan_text"]
+__all__ = ["ascii_tree", "parse", "render", "scan_text"]
 
 #: Box-drawing glyphs used when ``fancy=True`` (the default).
 FANCY_GLYPHS = {"tee": "├── ", "elbow": "└── ", "vert": "│   ", "space": "    "}
@@ -191,8 +191,11 @@ def render(
                 f"{prefix}{glyphs['elbow' if last else 'tee']}{label(name, is_dir, crumbs)}"
             )
             if is_dir:
-                emit(sub, prefix + (glyphs["space"] if last else glyphs["vert"]),
-                     (*crumbs, name))
+                emit(
+                    sub,
+                    prefix + (glyphs["space"] if last else glyphs["vert"]),
+                    (*crumbs, name),
+                )
 
     if not tree:
         return ""
@@ -202,7 +205,7 @@ def render(
     elif len(tree) == 1:
         # A single common root is printed bare, exactly like `tree` and the
         # asciitools.com generator when the root-dot option is off.
-        (name, sub), = tree.items()
+        ((name, sub),) = tree.items()
         lines.append(label(name, isinstance(sub, dict), ()))
         if isinstance(sub, dict):
             emit(sub, "", (name,))
@@ -243,9 +246,7 @@ def ascii_tree(
         |-- a.py
         `-- b.py
     """
-    return render(
-        parse(text, separators=separators, ignore=ignore), **render_options
-    )
+    return render(parse(text, separators=separators, ignore=ignore), **render_options)
 
 
 def scan_text(directory: str | Path) -> str:

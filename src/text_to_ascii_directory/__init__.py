@@ -12,7 +12,8 @@ The same functionality is available on the command line as ``ascii-tree``
 (see :mod:`text_to_ascii_directory.cli`).
 """
 
-from importlib.metadata import PackageNotFoundError, version as _version
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _version
 
 from .core import ASCII_GLYPHS, FANCY_GLYPHS, ascii_tree, parse, render, scan_text
 
@@ -24,9 +25,9 @@ except PackageNotFoundError:  # running from a source checkout
 __all__ = [
     "ASCII_GLYPHS",
     "FANCY_GLYPHS",
+    "__version__",
     "ascii_tree",
     "parse",
     "render",
     "scan_text",
-    "__version__",
 ]

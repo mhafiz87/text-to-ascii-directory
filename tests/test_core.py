@@ -11,13 +11,7 @@ SITE_TEXT = "src/app/page.tsx\nsrc/components/header.tsx\n"
 
 # fancy + trailing slash + no root dot + bare names, i.e. the exact output of
 # https://asciitools.com/tree?fancy=true&fullpath=false&rootdot=false&trailingdirslash=true
-SITE_TREE = (
-    "src/\n"
-    "├── app/\n"
-    "│   └── page.tsx\n"
-    "└── components/\n"
-    "    └── header.tsx"
-)
+SITE_TREE = "src/\n├── app/\n│   └── page.tsx\n└── components/\n    └── header.tsx"
 
 
 def test_site_example_fancy_trailing_slash():
@@ -37,13 +31,7 @@ def test_parse_builds_nested_dict():
 
 def test_plain_ascii_glyphs():
     """fancy=False swaps box-drawing glyphs for the ``|--`` / ```--`` set."""
-    expected = (
-        "src/\n"
-        "|-- app/\n"
-        "|   `-- page.tsx\n"
-        "`-- components/\n"
-        "    `-- header.tsx"
-    )
+    expected = "src/\n|-- app/\n|   `-- page.tsx\n`-- components/\n    `-- header.tsx"
     assert ascii_tree(SITE_TEXT, fancy=False) == expected
 
 
@@ -57,7 +45,7 @@ def test_single_root_printed_bare():
     """With one shared root and no root dot, the root has no connector prefix."""
     lines = ascii_tree(SITE_TEXT).splitlines()
     assert lines[0] == "src/"
-    assert not any(line.startswith("└── src") or line.startswith("├── src") for line in lines)
+    assert not any(line.startswith(("└── src", "├── src")) for line in lines)
 
 
 def test_root_dot_adds_explicit_root_line():
@@ -81,13 +69,7 @@ def test_forest_without_root_dot_prints_each_root_bare():
 
 def test_forest_with_root_dot():
     """root_dot=True hangs every top-level root below a single '.' line."""
-    expected = (
-        "./\n"
-        "├── docs/\n"
-        "│   └── readme.md\n"
-        "└── src/\n"
-        "    └── main.py"
-    )
+    expected = "./\n├── docs/\n│   └── readme.md\n└── src/\n    └── main.py"
     assert ascii_tree("docs/readme.md\nsrc/main.py\n", root_dot=True) == expected
 
 
@@ -113,12 +95,7 @@ def test_sort_is_directories_first_case_insensitive():
     """sort orders siblings case-insensitively with directories listed first."""
     text = "proj/b.txt\nproj/Zeta.md\nproj/a_dir/deep.txt\nproj/Alpha.md\n"
     expected = (
-        "proj/\n"
-        "├── a_dir/\n"
-        "│   └── deep.txt\n"
-        "├── Alpha.md\n"
-        "├── b.txt\n"
-        "└── Zeta.md"
+        "proj/\n├── a_dir/\n│   └── deep.txt\n├── Alpha.md\n├── b.txt\n└── Zeta.md"
     )
     assert ascii_tree(text, sort=True) == expected
 

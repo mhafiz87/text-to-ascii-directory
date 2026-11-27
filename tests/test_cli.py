@@ -11,13 +11,7 @@ import sys
 ENVPY = {**os.environ, "PYTHONIOENCODING": "utf-8"}
 
 SITE_TEXT = "src/app/page.tsx\nsrc/components/header.tsx\n"
-SITE_TREE = (
-    "src/\n"
-    "├── app/\n"
-    "│   └── page.tsx\n"
-    "└── components/\n"
-    "    └── header.tsx"
-)
+SITE_TREE = "src/\n├── app/\n│   └── page.tsx\n└── components/\n    └── header.tsx"
 
 
 def run_cli(*args: str, stdin: str = "") -> subprocess.CompletedProcess:
@@ -32,6 +26,7 @@ def run_cli(*args: str, stdin: str = "") -> subprocess.CompletedProcess:
     """
     return subprocess.run(
         [sys.executable, "-m", "text_to_ascii_directory", *args],
+        check=False,  # tests assert on non-zero exit codes themselves
         input=stdin,
         capture_output=True,
         text=True,
@@ -90,7 +85,9 @@ def test_full_path_flag():
 
 def test_ignore_flag():
     """--ignore removes every path containing a matching component."""
-    result = run_cli("--ignore", "__pycache__", stdin=SITE_TEXT + "src/__pycache__/x.pyc\n")
+    result = run_cli(
+        "--ignore", "__pycache__", stdin=SITE_TEXT + "src/__pycache__/x.pyc\n"
+    )
     assert result.returncode == 0
     assert "__pycache__" not in result.stdout
 
