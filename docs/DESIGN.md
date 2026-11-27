@@ -103,7 +103,8 @@ the message body after the prefix is not contractual. Tests assert exit code
 
 ## 7. Quality gate (definition of done)
 
-All local — no hosted CI yet:
+All local plus CI (`.github/workflows/ci.yml`: test items on Python 3.10, 3.12
+and 3.14, Ubuntu + Windows; packaging check per §8):
 
 1. `uv run pytest` green.
 2. `uv run pytest --doctest-modules src/` green (docstrings carry runnable
