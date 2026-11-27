@@ -1,0 +1,5 @@
+# markdownlint-cli2 configuration
+config:
+  # Prose is hand-wrapped and mdformat pads tables to aligned columns,
+  # so line length is not a meaningful rule here.
+  MD013: false

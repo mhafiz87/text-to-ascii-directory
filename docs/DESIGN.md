@@ -40,19 +40,19 @@ The engine's data model is a plain nested `dict` — each name maps to `None`
 
 ## 4. Architecture
 
-```
+```text
 FILE args ──┐
 stdin ──────┼─ path text ───────────────┐
             │                           ▼
 --scan DIR ─┴→ scan_text ── path text → parse ──→ tree ──→ render ──→ stdout
 ```
 
-| Module | Responsibility | Depends on |
-| --- | --- | --- |
-| `core.py` | `parse`, `render`, `ascii_tree`, `scan_text`, glyph sets | stdlib only |
-| `cli.py` | flag surface, input acquisition, error contract, UTF-8 stdout | `core` |
-| `__main__.py` | `python -m` entry | `cli` |
-| `__init__.py` | public library API (`__all__`) + version | `core` |
+| Module        | Responsibility                                                | Depends on  |
+| ------------- | ------------------------------------------------------------- | ----------- |
+| `core.py`     | `parse`, `render`, `ascii_tree`, `scan_text`, glyph sets      | stdlib only |
+| `cli.py`      | flag surface, input acquisition, error contract, UTF-8 stdout | `core`      |
+| `__main__.py` | `python -m` entry                                             | `cli`       |
+| `__init__.py` | public library API (`__all__`) + version                      | `core`      |
 
 Rules: data flows one direction (text → tree → string); `core` never reads
 `sys.argv`, `sys.stdin`, or environment; `cli` contains no rendering logic;
@@ -67,7 +67,7 @@ best-effort stable (minor bump + changelog note).
 
 ### 5.1 Flags
 
-Flag *names* are contractual; per-flag user docs are owned by README.md.
+Flag _names_ are contractual; per-flag user docs are owned by README.md.
 Naming convention (binding for all future flags): kebab-case long flags; every
 boolean toggle is a `--x / --no-x` pair (argparse `BooleanOptionalAction`);
 bare on-switches are reserved for non-toggle aliases with documented
@@ -80,15 +80,15 @@ reference generator would not produce is breaking — see ADR-0003.
 
 ### 5.3 Errors
 
-| Exit | Meaning |
-| --- | --- |
-| `0` | success |
-| `1` | input parsed to an empty tree |
-| `2` | unreadable input, bad `--scan` target, or argument error |
+| Exit | Meaning                                                  |
+| ---- | -------------------------------------------------------- |
+| `0`  | success                                                  |
+| `1`  | input parsed to an empty tree                            |
+| `2`  | unreadable input, bad `--scan` target, or argument error |
 
 Every CLI error goes to stderr with the pinned prefix `ascii-tree: error:`;
 the message body after the prefix is not contractual. Tests assert exit code
-+ prefix only.
+and prefix only.
 
 ## 6. Rendering rules (normative)
 

@@ -5,7 +5,7 @@ the [asciitools.com file-tree generator](https://asciitools.com/tree), with the
 same toggles (fancy, full path, root dot, trailing slash), plus a real-folder
 scan mode.
 
-```
+```text
 $ ascii-tree structure.txt
 src/
 ├── app/
@@ -49,13 +49,13 @@ ascii-tree --scan . --ignore .git --ignore __pycache__
 Every path line becomes a node; common roots are merged, and a single shared
 root is printed bare:
 
-```
+```text
 docs/readme.md
 src/main.py
 src/lib/util.js
 ```
 
-```
+```text
 docs/
 └── readme.md
 src/
@@ -66,16 +66,16 @@ src/
 
 ### Options
 
-| Flag                  | Default   | Effect                                                            |
-| --------------------- | --------- | ----------------------------------------------------------------- |
-| `--fancy` / `--ascii` | `--fancy` | Box-drawing glyphs (`├── └── │`) vs plain ASCII (`|--` `` `-- ``) |
-| `--full-path`         | off       | Label nodes with their accumulated path instead of bare names     |
-| `--trailing-slash`    | on        | Suffix directories with `/` (disable: `--no-trailing-slash`)      |
-| `--root-dot`          | off       | Print an explicit `.` root line instead of a bare root            |
+| Flag                  | Default   | Effect                                                                 |
+| --------------------- | --------- | ---------------------------------------------------------------------- |
+| `--fancy` / `--ascii` | `--fancy` | Box-drawing glyphs (`├── └── │`) vs plain ASCII (`\|--`-style)         |
+| `--full-path`         | off       | Label nodes with their accumulated path instead of bare names          |
+| `--trailing-slash`    | on        | Suffix directories with `/` (disable: `--no-trailing-slash`)           |
+| `--root-dot`          | off       | Print an explicit `.` root line instead of a bare root                 |
 | `--sort`              | off       | Sort siblings alphabetically, directories first (default: input order) |
-| `--ignore PATTERN`    | none      | Glob skipped if **any** path component matches (repeatable)       |
-| `--sep CHARS`         | `/\`      | Characters that split a line into path components (e.g. `--sep .`) |
-| `--scan DIR`          | —         | Walk a real directory instead of reading text                     |
+| `--ignore PATTERN`    | none      | Glob skipped if **any** path component matches (repeatable)            |
+| `--sep CHARS`         | `/\`      | Characters that split a line into path components (e.g. `--sep .`)     |
+| `--scan DIR`          | —         | Walk a real directory instead of reading text                          |
 
 All the site's flags map one-to-one: `fancy=true` is the default,
 `fullpath=false` ↔ `--full-path`, `rootdot=false` ↔ `--root-dot`,
@@ -94,11 +94,13 @@ All the site's flags map one-to-one: `fancy=true` is the default,
 ```python
 from text_to_ascii_directory import ascii_tree
 
-print(ascii_tree(
-    "proj/a_dir/deep.txt\nproj/b.txt\n",
-    sort=True,          # also: fancy, trailing_slash, root_dot, full_path,
-                        # ignore=[...], separators="..."
-))
+print(
+    ascii_tree(
+        "proj/a_dir/deep.txt\nproj/b.txt\n",
+        sort=True,  # also: fancy, trailing_slash, root_dot, full_path,
+        # ignore=[...], separators="..."
+    )
+)
 # proj/
 # ├── a_dir/
 # │   └── deep.txt
@@ -117,7 +119,7 @@ uv run pytest    # run the unit tests
 
 ### Project layout
 
-```
+```text
 text-to-ascii-directory/
 ├── pyproject.toml
 ├── README.md
