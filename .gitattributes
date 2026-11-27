@@ -1,0 +1,13 @@
+# Normalize: LF in the repo, LF on checkout on every platform (Windows included)
+* text=auto eol=lf
+
+# Windows scripts only run correctly with CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Never treat as text
+*.png binary
+*.jpg binary
+*.ico binary
+*.zip binary

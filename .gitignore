@@ -1,7 +1,32 @@
-.venv/
+# Python
 __pycache__/
 *.py[cod]
-.pytest_cache/
-dist/
 build/
+dist/
 *.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Caches and reports
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local env files — this repo must never hold secrets
+.env
+.env.*
+!.env.example
