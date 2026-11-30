@@ -19,8 +19,7 @@ engine.
 - Windows-first; must run unchanged on Linux and macOS.
 - Python ≥ 3.11; zero runtime dependencies (ADR-0001). `pytest` is dev-only.
 - Distributed via `uv tool install` / pip from PyPI as
-  `text-to-ascii-directory` (publish automation ready; first upload pending,
-  §9a).
+  `text-to-ascii-directory` (published; §9a).
 
 ## 3. Domain model
 
@@ -127,13 +126,12 @@ that step on `v*` tags.
 
 ## 9. Roadmap (living spec)
 
-### a) PyPI publication — repo-side done, awaiting first upload
+### a) PyPI publication — Done
 
-Publish under the free name `text-to-ascii-directory` (console script
-stays `ascii-tree`). All repo-side acceptance criteria are met; what
-remains is account-side: PyPI account with 2FA, a `pypi` GitHub
-environment, a pending Trusted Publisher on PyPI, then pushing the
-`v0.1.0` tag. Acceptance criteria:
+Published under the free name `text-to-ascii-directory` (console script
+stays `ascii-tree`). First release 0.1.0 landed on PyPI 2026-11-30 via
+Trusted Publishing (zero credentials); the matching GitHub Release
+carries the git-cliff notes. Acceptance criteria:
 
 1. ✅ Metadata carries `Homepage`/`Repository`/`Issues`/`Changelog` URLs,
    Python version classifiers and `Development Status` (`pyproject.toml`).
