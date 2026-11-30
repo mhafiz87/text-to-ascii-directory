@@ -9,6 +9,8 @@ ASCII directory trees. `src/` layout, uv-managed, zero runtime dependencies.
 - `uv run pytest` — run unit and end-to-end CLI tests
 - `uv run pytest --doctest-modules src/` — validate the docstring examples
 - `uv tool install . --reinstall` — refresh the globally installed `ascii-tree`
+- `git cliff --tag vX.Y.Z -o CHANGELOG.md` — regenerate the changelog at
+  release time (recipe: README "Releases"; config: `cliff.toml`)
 - `prek run --all-files` — lint/format/hygiene hooks (also auto-run on commit
   via the installed git hook; requires `uv tool install prek` once)
 

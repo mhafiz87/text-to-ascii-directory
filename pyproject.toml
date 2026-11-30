@@ -4,12 +4,27 @@ version = "0.1.0"
 description = "Turn plain-text path lists (or a real folder) into fancy ASCII directory trees"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = ["ascii", "tree", "directory", "file-tree", "cli"]
+authors = [{ name = "mhafiz87" }]
 classifiers = [
+    "Development Status :: 4 - Beta",
     "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Utilities",
 ]
+
+[project.urls]
+Homepage = "https://github.com/mhafiz87/text-to-ascii-directory"
+Repository = "https://github.com/mhafiz87/text-to-ascii-directory.git"
+Issues = "https://github.com/mhafiz87/text-to-ascii-directory/issues"
+Changelog = "https://github.com/mhafiz87/text-to-ascii-directory/releases"
 
 [project.scripts]
 ascii-tree = "text_to_ascii_directory.cli:main"

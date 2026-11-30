@@ -16,22 +16,30 @@ src/
 
 ## Install
 
-The tool is designed to be installed with [uv](https://docs.astral.sh/uv/):
+The tool is published on PyPI as `text-to-ascii-directory`. With
+[uv](https://docs.astral.sh/uv/):
 
 ```sh
-uv tool install .        # from a clone of this repository
+uv tool install text-to-ascii-directory
+```
+
+or with any package manager:
+
+```sh
+pipx install text-to-ascii-directory
+pip install text-to-ascii-directory
 ```
 
 This puts the `ascii-tree` command in uv's tool bin directory (`~/.local/bin`
 on Unix, `%USERPROFILE%\.local\bin` on Windows). Make sure it is on your PATH —
 `uv tool` prints a hint if it isn't.
 
-Other ways to run it:
+From a clone (latest unreleased code):
 
 ```sh
+uv tool install .                  # install the working copy
 uv run ascii-tree paths.txt        # inside a clone, no install needed
-python -m text_to_ascii_directory  # from a clone, with any Python ≥ 3.10
-pip install .                      # plain pip works too
+python -m text_to_ascii_directory  # from a clone, with any Python ≥ 3.11
 ```
 
 ## Usage
@@ -116,6 +124,26 @@ Lower-level building blocks: `parse(text, *, separators, ignore) -> dict` and
 uv sync          # create the dev environment (installs pytest)
 uv run pytest    # run the unit tests
 ```
+
+### Releases
+
+Releases are cut with [git-cliff](https://git-cliff.org) — dev tooling only;
+the package itself stays dependency-free. `CHANGELOG.md` is generated from
+conventional commits (`cliff.toml`), never edited by hand:
+
+```sh
+uv tool install git-cliff                 # one-time setup
+uv version --bump minor                   # bump pyproject.toml (scheme: docs/DESIGN.md §5)
+git cliff --tag vX.Y.Z -o CHANGELOG.md    # regenerate the changelog
+git add -A && git commit -m "chore: release vX.Y.Z"
+git tag -a vX.Y.Z -m "vX.Y.Z"
+git push && git push origin vX.Y.Z
+```
+
+Pushing a `v*` tag triggers `.github/workflows/publish.yml`: it builds the
+sdist + wheel, verifies them with `twine check`, publishes to PyPI via Trusted
+Publishing (OIDC — no stored credentials), and opens the matching GitHub
+Release with git-cliff notes.
 
 ### Project layout
 
